@@ -38,7 +38,7 @@ var text = sb.ToString();
 #This allocates 100KB
 ```CSharp
 int numbersToWrite = 100000;
-Stream stream = new MemoryStream(numbersToWrite);
+Stream stream = new MemoryStream(numbersToWrite); // this does the 100KB allocation
 var sb = new StreamFormatter(stream, FormattingData.InvariantUtf8);
 for (int i = 0; i < numbersToWrite; i++) {
     sb.Append(i % 10);
