@@ -13,3 +13,24 @@ Stream stream = new MemoryStream(256);
 var writer = new StreamFormatter(stream, FormattingData.InvariantUtf8);
 writer.Append(100); // this writes UTF8 to the stream without creating UTF16 first
 ```
+#This allocates 2MB
+```CSharp
+int numbersToWrite = 100000;
+
+var sb = new StringBuilder(numbersToWrite);
+for (int i = 0; i < numbersToWrite; i++) {
+    sb.Append(i % 10);
+}
+var text = sb.ToString();
+```
+
+#This allocates 400KB
+```CSharp
+int numbersToWrite = 100000;
+
+var sb = new StringFormatter(numbersToWrite);
+for (int i = 0; i < numbersToWrite; i++) {
+    sb.Append(i % 10);
+}
+var text = sb.ToString();
+```
