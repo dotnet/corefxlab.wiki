@@ -50,3 +50,16 @@ public interface IBufferFormattable {
     bool TryFormat(Span<byte> buffer, Format.Parsed format, FormattingData formattingData, out int written);
 }
 ```
+
+And then such methods (for all formattable types) would be called by StringFormatter as follows:
+```CSharp
+public void Append<TFormatter, T>(T value, Format.Parsed format) where T : IBufferFormattable
+{
+    int bytesWritten;
+    while (!value.TryFormat(formatter.FreeBuffer, format, this.FormattingData, out bytesWritten)) {
+        this.ResizeBuffer();
+        bytesWritten = 0;
+    }
+    this.CommitBytes(bytesWritten);
+}
+```
