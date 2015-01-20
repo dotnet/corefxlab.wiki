@@ -45,7 +45,7 @@ for (int i = 0; i < numbersToWrite; i++) {
 }
 ```
 
-#This allocates 2GB!
+#This allocates 2MB
 ```CSharp
 int numbersToWrite = 100000;
 StringBuilder sb = new StringBuilder(numbersToWrite);
