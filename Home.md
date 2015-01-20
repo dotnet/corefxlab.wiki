@@ -34,3 +34,19 @@ for (int i = 0; i < numbersToWrite; i++) {
 }
 var text = sb.ToString();
 ```
+#How is that achieved?
+In current .NET formatting, StringBuilder (and TextWriter) would call value.ToString(), on the argument passed to Append, this would allocate a string. The characters of this newly allocated string would be then copied to the internal buffer of the StringBuilder. In case of StringFormatter, the value is formatted directly into StringFormatter's buffer using a method similar to the following:
+
+```CSharp
+public interface IBufferFormattable {
+    /// <summary>
+    /// This interface should be implemented by types that want to support allocation-free formatting.
+    /// </summary>
+    /// <param name="buffer">The buffer to format the value into</param>
+    /// <param name="format">This is a pre-parsed representation of the formatting string.</param>
+    /// <param name="formattingData">Provides bytes representing digits and symbols.</param>
+    /// <param name="written">Return the number of bytes that were written to the buffer</param>
+    /// <returns>False if the buffer was to small, otherwise true.</returns>
+    bool TryFormat(Span<byte> buffer, Format.Parsed format, FormattingData formattingData, out int written);
+}
+```
