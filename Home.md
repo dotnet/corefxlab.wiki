@@ -63,3 +63,8 @@ public void Append<TFormatter, T>(T value, Format.Parsed format) where T : IBuff
     this.CommitBytes(bytesWritten);
 }
 ```
+#What's the point?
+Today's web traffic is largely text. Moreover, such text payloads are more often than not UTF8. Web server application parse and format a lot of such text, and this library is an experiment how we can make such text operations faster and cheaper. See \src\System.Text.Formatting\tests\Non-AllocatingJson.cs for a glimpse of scenarios we think this library could make more efficient.
+
+#Caveats
+This library is a very early prototype. It's not complete, has bugs, and performance problems that need to be fixed. Please don't try to use it in real world software.  
