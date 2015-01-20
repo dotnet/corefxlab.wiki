@@ -45,6 +45,15 @@ for (int i = 0; i < numbersToWrite; i++) {
 }
 ```
 
+#This allocates 2GB!
+```CSharp
+int numbersToWrite = 100000;
+StringBuilder sb = new StringBuilder(numbersToWrite);
+for (int i = 0; i < numbersToWrite; i++) {
+    sb.Append(i % 10);
+}
+byte[] utf8 = Encoding.UTF8.GetBytes(sb.ToString());
+```
 #How is that achieved?
 In current .NET formatting, StringBuilder (and TextWriter) would call value.ToString(), on the argument passed to Append, this would allocate a string. The characters of this newly allocated string would be then copied to the internal buffer of the StringBuilder. In case of StringFormatter, the value is formatted directly into StringFormatter's buffer using a method similar to the following:
 
