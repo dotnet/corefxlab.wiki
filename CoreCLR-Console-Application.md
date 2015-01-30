@@ -1,0 +1,1 @@
+##This page will contain a walkthrough showing how to write console applications for the .NET Core
