@@ -4,5 +4,5 @@ System.Text.Formatting APIs are similar to the existing StringBuilder and TextWr
 
 See more at https://github.com/dotnet/corefxlab/wiki/System.Text.Formatting
 
-# Writing Console Applicationd for the .NET Core
+# Writing Console Applications for the .NET Core
 See more at https://github.com/dotnet/corefxlab/wiki/.NET-Core-Console
