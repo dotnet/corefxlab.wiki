@@ -4,7 +4,7 @@ System.Text.Formatting APIs are similar to the existing StringBuilder and TextWr
 #Hello World!
 ```CSharp
 var formatter = new StringFormatter();
-formatter.Append(100); // String.ToString() is not called here, or ever
+formatter.Append(100); // Int32.ToString() is not called here, or ever
 string text = formatter.ToString();
 ```
 #Hello Web!
