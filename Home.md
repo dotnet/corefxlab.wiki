@@ -4,7 +4,7 @@ System.Text.Formatting APIs are similar to the existing StringBuilder and TextWr
 
 See more at https://github.com/dotnet/corefxlab/wiki/System.Text.Formatting
 
-This package is now available as a NuGet package. See https://www.myget.org/feed/netcore-package-prototyping/package/nuget/System.Text.Formatting
+This package is now available as a NuGet package. See https://dotnet.myget.org/feed/dotnet-corefxlab/package/nuget/System.Text.Formatting
 
 # System.IO.FileSystem.Watcher.Polling
 
@@ -12,3 +12,9 @@ FileSystemWatcher like APIs that uses polling to monitor changes to the file sys
 
 # Writing Console Applications for the .NET Core
 See more at https://github.com/dotnet/corefxlab/wiki/.NET-Core-Console
+
+
+***
+
+
+Find the rest of the preview nuget packages at - https://dotnet.myget.org/gallery/dotnet-corefxlab
